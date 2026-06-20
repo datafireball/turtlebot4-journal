@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TurtleBot 4 Bring-Up Journal — June 19, 2026</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2230; --line:#30363d;
+    --ink:#e6edf3; --muted:#9aa6b2; --accent:#39d0a8; --accent2:#5aa6ff;
+    --win:#2ea043; --chal:#d29922; --fix:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#15253a 0%,var(--bg) 55%);
+       color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+  header.hero{padding:64px 0 36px;text-align:center}
+  .turtle{font-size:54px;line-height:1}
+  h1{font-size:2.1rem;margin:.4rem 0 .2rem;letter-spacing:-.02em}
+  .date{color:var(--accent);font-weight:600;letter-spacing:.04em}
+  .sub{color:var(--muted);max-width:620px;margin:14px auto 0}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:120px}
+  .stat b{display:block;font-size:1.4rem;color:var(--accent2)}
+  .stat span{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+
+  .timeline{position:relative;margin-top:48px;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+       background:linear-gradient(var(--accent),var(--accent2));opacity:.5}
+  .entry{position:relative;margin:0 0 30px}
+  .dot{position:absolute;left:-34px;top:4px;width:24px;height:24px;border-radius:50%;
+       background:var(--panel2);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+        box-shadow:0 6px 22px rgba(0,0,0,.25)}
+  .time{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem}
+  .card h3{margin:.25rem 0 .5rem;font-size:1.18rem}
+  .card p{margin:.4rem 0;color:#cdd6e0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tag{font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid}
+  .tag.win{color:#7ee2a8;border-color:#1f6f3a;background:#11281b}
+  .tag.chal{color:#f1d18a;border-color:#7a5e16;background:#27220f}
+  .tag.fix{color:#d9c2ff;border-color:#5a3f86;background:#1e1830}
+  figure{margin:14px 0 0}
+  figure img{width:100%;max-width:340px;border-radius:10px;border:1px solid var(--line);display:block}
+  figure.wide img{max-width:480px}
+  figcaption{color:var(--muted);font-size:.8rem;margin-top:6px}
+  .imgrow{display:flex;gap:12px;flex-wrap:wrap}
+  .imgrow figure{flex:1;min-width:150px}
+  .quip{border-left:3px solid var(--accent2);padding:2px 0 2px 14px;color:var(--muted);font-style:italic;margin:12px 0}
+  footer{margin-top:50px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  footer h3{margin:0 0 10px}
+  footer ul{margin:.4rem 0;padding-left:20px;color:#cdd6e0}
+  footer li{margin:6px 0}
+  .end{text-align:center;color:var(--muted);margin-top:34px;font-size:.85rem}
+  a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="turtle">🐢</div>
+    <div class="date">JUNE 19, 2026</div>
+    <h1>TurtleBot 4 Bring-Up Journal</h1>
+    <p class="sub">A used, dead-on-arrival TurtleBot&nbsp;4 Standard — from a box that wouldn't power on
+       to a robot that drove itself across the room to its own dock, in a single (long) day.</p>
+    <div class="stats">
+      <div class="stat"><b>0→100%</b><span>Robot revived</span></div>
+      <div class="stat"><b>3</b><span>Computers tamed</span></div>
+      <div class="stat"><b>2</b><span>Sensors proven</span></div>
+      <div class="stat"><b>1</b><span>Vision-guided drive</span></div>
+    </div>
+  </header>
+
+  <div class="timeline">
+
+    <div class="entry"><div class="dot">📦</div><div class="card">
+      <div class="time">~09:30</div>
+      <h3>A used TurtleBot 4 lands on the desk</h3>
+      <p>Goal for the day: stand up a used TurtleBot&nbsp;4 Standard and turn the gaming PC (RTX&nbsp;3090,
+         WSL2/Ubuntu&nbsp;22.04) into its control station. First reconnaissance turned up the make-or-break
+         fact early: the PC runs <b>WSL2 in <i>mirrored</i> networking mode</b> — the ideal setup for ROS&nbsp;2
+         to talk to a robot over the LAN.</p>
+      <div class="tags"><span class="tag win">✓ Plan in place</span><span class="tag win">✓ Mirrored WSL networking</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">🛠️</div><div class="card">
+      <div class="time">~09:45</div>
+      <h3>Control station built — ROS 2 Jazzy in Docker</h3>
+      <p>Installed Docker Engine inside WSL, the NVIDIA Container Toolkit (the RTX&nbsp;3090 shows up inside
+         containers), and built a 7.3&nbsp;GB <code>turtlebot4-control:jazzy</code> image with Nav2, SLAM,
+         teleop and depthai. Verified <code>--network host</code> puts the container right on the LAN at
+         <code>192.168.4.28</code>.</p>
+      <div class="tags"><span class="tag win">✓ Docker + GPU + WSLg</span><span class="tag chal">⚠ Stale Docker-Desktop creds blocked pulls</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">🔌</div><div class="card">
+      <div class="time">~10:30</div>
+      <h3>The robot that wouldn't wake up</h3>
+      <p>The Raspberry Pi was completely dark — OLED never lit. After chasing storage-mode and the wrong
+         cables, the real culprit emerged from a photo of the guts: the Pi's <b>USB-C power cable was
+         unplugged at the Create&nbsp;3 adapter-board end.</b> Reconnect it → the Pi finally booted.</p>
+      <div class="imgrow">
+        <figure><img src="captures/hardware_pi.jpg" alt="Raspberry Pi inside the robot"><figcaption>The Pi, down in the cavity.</figcaption></figure>
+        <figure><img src="captures/hardware_board.jpg" alt="TurtleBot4 user interface board"><figcaption>The UI board (OLED + buttons).</figcaption></figure>
+      </div>
+      <div class="tags"><span class="tag chal">⚠ Pi totally unpowered</span><span class="tag fix">★ Found the unplugged USB-C</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">📡</div><div class="card">
+      <div class="time">~10:55</div>
+      <h3>First contact &amp; onto the Wi-Fi</h3>
+      <p>SSH'd in over a direct Ethernet link and hit the jackpot: it's already on
+         <b>Ubuntu&nbsp;24.04 + ROS&nbsp;2 Jazzy</b> with the full TurtleBot&nbsp;4 stack — <b>no reflash needed</b>.
+         Rewrote its netplan to join the home Wi-Fi; it came up at <code>192.168.4.29</code>.</p>
+      <div class="quip">"Used robots don't come on your network — they come on the <i>previous owner's</i> network."</div>
+      <div class="tags"><span class="tag win">✓ Jazzy / 24.04, no reflash</span><span class="tag win">✓ On the LAN</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">⚙️</div><div class="card">
+      <div class="time">~11:20 – 14:00</div>
+      <h3>The Create 3 gauntlet</h3>
+      <p>The mobile base fought us the longest. In order: it was on <b>incompatible firmware</b> (flashed it
+         to <code>I.0.0 FastDDS</code> via the base's Wi-Fi web interface) → its <b>USB-C data cable was in
+         the wrong slot</b> (a UI-board port instead of the tray) → and finally a <b>discovery-mode mismatch</b>
+         (base set to a FastDDS discovery server the Pi wasn't running). Switching it to Simple Discovery
+         was the unlock.</p>
+      <div class="tags"><span class="tag chal">⚠ Firmware mismatch</span><span class="tag chal">⚠ Cable in wrong slot</span><span class="tag chal">⚠ Discovery-server mismatch</span><span class="tag win">✓ Base finally talking</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">📸</div><div class="card">
+      <div class="time">~14:30</div>
+      <h3>Both sensors proven</h3>
+      <p>The base came alive — live <code>/battery_state</code>, <code>/odom</code>, <code>/dock_status</code>.
+         Grabbed the <b>first photo from the OAK-D camera</b> (a wall outlet, the robot's view from its dock),
+         then captured a real <b>RPLIDAR scan</b> and rendered it top-down — the walls of the room clearly
+         traced around the robot.</p>
+      <div class="imgrow">
+        <figure><img src="captures/camera_test.jpg" alt="First camera photo"><figcaption>📷 First OAK-D photo.</figcaption></figure>
+        <figure><img src="captures/lidar_scan.png" alt="Lidar room scan"><figcaption>🟦 RPLIDAR room map (597 points).</figcaption></figure>
+      </div>
+      <div class="quip">Gotcha of the day: laser/image topics are <b>best-effort QoS</b> — a default subscriber
+         silently receives nothing while <code>ros2 topic hz</code> happily shows 30&nbsp;Hz.</div>
+      <div class="tags"><span class="tag win">✓ Camera @ 30 Hz</span><span class="tag win">✓ Lidar mapping the room</span><span class="tag chal">⚠ QoS mismatch trap</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">🧊</div><div class="card">
+      <div class="time">~16:00</div>
+      <h3>The motion lockup</h3>
+      <p>The base accepted drive/undock commands but the wheels never turned — <code>is_stopped:&nbsp;true</code>,
+         a <b>latched safety-stop</b> tripped when the battery had earlier crashed to 2%. Power-cycles,
+         re-docks, storage mode — nothing cleared it. The fix that finally did: a <b>Create&nbsp;3 factory
+         reset</b> + reconfigure. A sharp observation from the bench (queued commands briefly firing on
+         state changes) confirmed the motors were fine all along.</p>
+      <div class="tags"><span class="tag chal">⚠ Latched safety-stop</span><span class="tag chal">⚠ Survived every power-cycle</span><span class="tag fix">★ Factory reset cleared it</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">🕹️</div><div class="card">
+      <div class="time">~17:05</div>
+      <h3>It moves!</h3>
+      <p>One careful command, and the odometry swung from <code>z=0.0001</code> to <code>z=0.344</code> —
+         a real ~40° rotation. After a day of "accepted but not executing," the robot was finally
+         <b>driving on command</b>.</p>
+      <div class="tags"><span class="tag win">✓ Teleop working</span><span class="tag win">✓ Verified by odometry</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">👁️</div><div class="card">
+      <div class="time">~17:40</div>
+      <h3>Driving to the dock — by camera</h3>
+      <p>The Create&nbsp;3's infrared auto-dock wouldn't engage (<code>dock_visible</code> stuck false), so we
+         went visual: spin a 360° photo panorama, let Claude's vision pick out landmarks, and steer toward
+         the dock one move at a time. With a "it's on the right side of the door" hint, the robot
+         <b>navigated itself across the room straight to its black charging station</b>.</p>
+      <div class="imgrow">
+        <figure><img src="captures/room_view.jpg" alt="Room panorama view"><figcaption>🔭 Looking for the dock.</figcaption></figure>
+        <figure><img src="captures/at_dock.jpg" alt="Robot arrived at the dock"><figcaption>🎯 Arrived: dock at center, cable to the wall.</figcaption></figure>
+      </div>
+      <div class="tags"><span class="tag win">✓ Vision-guided navigation</span><span class="tag chal">⚠ IR auto-dock not responding</span></div>
+    </div></div>
+
+    <div class="entry"><div class="dot">🔋</div><div class="card">
+      <div class="time">~17:55</div>
+      <h3>Docked &amp; charging — we're good</h3>
+      <p>The last few inches needed the IR alignment the robot couldn't provide, so a hand-placement
+         finished it off and the battery started climbing. From a dead box to a working, driving,
+         room-mapping robot — in one day.</p>
+      <div class="tags"><span class="tag win">✓ Charging</span><span class="tag win">✓ Safety-stop cleared</span><span class="tag win">✓ Fully stood up</span></div>
+    </div></div>
+
+  </div>
+
+  <footer>
+    <h3>🧭 Follow-ups for next time</h3>
+    <ul>
+      <li><b>IR auto-docking</b> — <code>dock_visible</code> never registers; inspect/clean the front IR receiver so it can self-dock.</li>
+      <li><b>Revert <code>power_saver</code></b> to <code>true</code> so it charges efficiently and the lidar isn't always spinning.</li>
+      <li><b>Control-PC ↔ robot link</b> — stand up a FastDDS discovery server so the gaming PC can drive / RViz / run GPU vision (WSL2 multicast was the holdup).</li>
+      <li><b>SLAM + Nav2</b> — give it a map for true autonomous navigation and a proper return-to-dock.</li>
+    </ul>
+  </footer>
+
+  <p class="end">Built with Claude Code · TurtleBot 4 Standard · ROS 2 Jazzy · 🐢</p>
+
+</div>
+</body>
+</html>
